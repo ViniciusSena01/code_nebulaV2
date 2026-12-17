@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vinícius Sena — Software Engineer | Back-end, Microsserviços &amp; Dados</title>
+    <meta
+      name="description"
+      content="Portfólio de Engenharia de Software de Vinícius Sena. Desenvolvimento Back-end com Java, Spring Boot & Cloud, Microsserviços, Node.js, TypeScript e PostgreSQL."
+    />
+    <meta property="og:title" content="Vinícius Sena — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Arquitetura Back-end, Microsserviços, Sistemas SaaS Multi-tenant e Engenharia de Dados Relacionais."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C0D0F'/%3E%3Cpath d='M8 9h4.2l3.8 10.6L19.8 9H24l-6.1 15h-3.8L8 9z' fill='%23D97736'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        const stored = localStorage.getItem('vs-theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = stored || (prefersLight ? 'dark' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
