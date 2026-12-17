@@ -14,7 +14,7 @@ const NODES: NodeSpec[] = [
   {
     id: 'gateway',
     label: 'API REST / JWT',
-    sublabel: 'Spring Security 6 · RBAC',
+    sublabel: 'Security · RBAC',
     port: ':8080',
     protocol: 'HTTPS / Bearer',
     detail: {
@@ -36,7 +36,7 @@ const NODES: NodeSpec[] = [
   {
     id: 'health',
     label: 'ms-health-monitor',
-    sublabel: 'Eureka · JVM Telemetry',
+    sublabel: 'Eureka · JVM Probe',
     port: ':8090',
     protocol: 'DiscoveryClient',
     detail: {
@@ -80,7 +80,7 @@ export function SystemTopology() {
       {/* Interactive Architectural Blueprint */}
       <div className="relative">
         <svg
-          viewBox="0 0 420 218"
+          viewBox="0 0 468 218"
           className="w-full h-auto select-none"
           role="img"
           aria-label={
@@ -91,34 +91,34 @@ export function SystemTopology() {
         >
           {/* Connection lines */}
           <path
-            d="M 105 56 L 105 104 L 210 104"
+            d="M 80 60 L 80 104 L 234 104"
             fill="none"
             stroke="var(--border-strong)"
             strokeWidth="1.25"
             strokeDasharray="4 4"
           />
           <path
-            d="M 210 56 L 210 144"
+            d="M 234 60 L 234 146"
             fill="none"
             stroke="var(--accent)"
             strokeWidth="1.5"
-            strokeOpacity="0.7"
+            strokeOpacity="0.75"
           />
           <path
-            d="M 315 56 L 315 104 L 210 104"
+            d="M 388 60 L 388 104 L 234 104"
             fill="none"
             stroke="var(--border-strong)"
             strokeWidth="1.25"
             strokeDasharray="4 4"
           />
-          <circle cx="210" cy="104" r="3" fill="var(--accent)" />
+          <circle cx="234" cy="104" r="3" fill="var(--accent)" />
 
           {/* Top Row: Gateway (left), Orchestrator (center), Health (right) */}
           {[
-            { node: NODES[0], x: 10, y: 12, w: 124, h: 48 },
-            { node: NODES[1], x: 148, y: 12, w: 124, h: 48 },
-            { node: NODES[2], x: 286, y: 12, w: 124, h: 48 },
-            { node: NODES[3], x: 112, y: 146, w: 196, h: 56 },
+            { node: NODES[0], x: 8, y: 12, w: 144, h: 48 },
+            { node: NODES[1], x: 162, y: 12, w: 144, h: 48 },
+            { node: NODES[2], x: 316, y: 12, w: 144, h: 48 },
+            { node: NODES[3], x: 128, y: 146, w: 212, h: 56 },
           ].map(({ node, x, y, w, h }) => {
             const isSelected = selectedId === node.id;
             return (
@@ -148,9 +148,9 @@ export function SystemTopology() {
                 />
                 <text
                   x={x + 10}
-                  y={y + 20}
+                  y={y + 21}
                   fill="var(--text)"
-                  fontSize="10.5"
+                  fontSize="10.2"
                   fontFamily="JetBrains Mono, monospace"
                   fontWeight="600"
                 >
@@ -158,8 +158,8 @@ export function SystemTopology() {
                 </text>
                 <text
                   x={x + 10}
-                  y={y + 36}
-                  fill={isSelected ? 'var(--accent)' : 'var(--text-muted)'}
+                  y={y + 37}
+                  fill={isSelected ? 'var(--accent)' : 'var(--text-secondary)'}
                   fontSize="8.8"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -168,10 +168,10 @@ export function SystemTopology() {
                 {node.id === 'postgres' && (
                   <text
                     x={x + w - 10}
-                    y={y + 20}
+                    y={y + 21}
                     textAnchor="end"
                     fill="var(--status-ok)"
-                    fontSize="8.8"
+                    fontSize="9"
                     fontFamily="JetBrains Mono, monospace"
                   >
                     {node.port}

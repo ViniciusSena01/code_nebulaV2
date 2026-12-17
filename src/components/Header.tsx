@@ -12,7 +12,12 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 160) {
+        setActiveId('');
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -107,7 +112,15 @@ export function Header() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            aria-label={
+              locale === 'pt'
+                ? theme === 'dark'
+                  ? 'Ativar modo claro'
+                  : 'Ativar modo escuro'
+                : theme === 'dark'
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+            }
             className="flex h-8 w-8 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
@@ -116,7 +129,15 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={
+              locale === 'pt'
+                ? mobileOpen
+                  ? 'Fechar menu'
+                  : 'Abrir menu'
+                : mobileOpen
+                  ? 'Close menu'
+                  : 'Open menu'
+            }
             aria-expanded={mobileOpen}
             className="flex md:hidden h-8 w-8 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] cursor-pointer"
           >

@@ -63,18 +63,21 @@ export function TechStack() {
               </div>
 
               <ul className="mt-6 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className={`rounded-sm px-2.5 py-1 font-mono text-xs border transition-colors ${
-                      group.depth === 'core'
-                        ? 'border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text)]'
-                        : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {item}
-                  </li>
-                ))}
+                {group.items.map((item) => {
+                  const label = typeof item === 'string' ? item : t(item);
+                  return (
+                    <li
+                      key={label}
+                      className={`rounded-sm px-2.5 py-1 font-mono text-xs border transition-colors ${
+                        group.depth === 'core'
+                          ? 'border-[var(--border-strong)] bg-[var(--bg)] text-[var(--text)]'
+                          : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {label}
+                    </li>
+                  );
+                })}
               </ul>
             </Reveal>
           ))}

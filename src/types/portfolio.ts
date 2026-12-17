@@ -49,7 +49,7 @@ export interface SkillGroup {
   depth: SkillDepth;
   depthLabel: LocalizedText;
   description: LocalizedText;
-  items: string[];
+  items: (string | LocalizedText)[];
 }
 
 export interface TrajectoryEntry {
