@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0c0d0f;
+  --bg-elevated: #131519;
+  --bg-subtle: #191c22;
+  --text: #f2f0ea;
+  --text-secondary: #a8a69f;
+  --text-muted: #6f6e68;
+  --border: rgba(242, 240, 234, 0.09);
+  --border-strong: rgba(242, 240, 234, 0.18);
+  --accent: #d97736;
+  --accent-soft: rgba(217, 119, 54, 0.13);
+  --accent-border: rgba(217, 119, 54, 0.38);
+  --status-ok: #2ea06f;
+  --status-ok-soft: rgba(46, 160, 111, 0.14);
+  --grid-line: rgba(242, 240, 234, 0.032);
+  --selection-bg: rgba(217, 119, 54, 0.28);
+  --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-elevated: #fdfcf9;
+  --bg-subtle: #ece9e1;
+  --text: #141518;
+  --text-secondary: #4e4f54;
+  --text-muted: #7b7c82;
+  --border: rgba(20, 21, 24, 0.1);
+  --border-strong: rgba(20, 21, 24, 0.22);
+  --accent: #c25e1e;
+  --accent-soft: rgba(194, 94, 30, 0.1);
+  --accent-border: rgba(194, 94, 30, 0.34);
+  --status-ok: #1d7f55;
+  --status-ok-soft: rgba(29, 127, 85, 0.12);
+  --grid-line: rgba(20, 21, 24, 0.04);
+  --selection-bg: rgba(194, 94, 30, 0.2);
+  --shadow-drawer: -12px 0 40px rgba(20, 21, 24, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--text);
+  }
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
