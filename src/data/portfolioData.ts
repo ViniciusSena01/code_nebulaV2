@@ -36,8 +36,8 @@ export const UI_COPY = {
       en: 'SOFTWARE ENGINEER · BACK-END & ARCHITECTURE',
     },
     headline: {
-      pt: 'Construo back-ends resilientes, APIs bem modeladas e sistemas prontos para produção.',
-      en: 'I build resilient back-ends, well-modeled APIs, and production-ready systems.',
+      pt: 'Arquitetura back-end, APIs confiáveis e sistemas pensados para produção.',
+      en: 'Back-end architecture, reliable APIs, and production-grade systems.',
     },
     subheadline: {
       pt: 'Desenvolvedor Back-end com foco em Java, ecossistema Spring, Node.js/TypeScript e PostgreSQL. Experiência prática em microsserviços, segurança de dados, controle de concorrência e arquiteturas SaaS multi-tenant.',
