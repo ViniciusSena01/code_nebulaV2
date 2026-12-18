@@ -377,8 +377,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'teapoia',
     index: '02',
     title: {
-      pt: 'TEApoia — PWA Local-First de Acessibilidade & LGPD (TCC)',
-      en: 'TEApoia — Local-First Accessibility & LGPD PWA (Capstone)',
+      pt: 'TEApoia — PWA Local-First de Acessibilidade & LGPD',
+      en: 'TEApoia — Local-First Accessibility & LGPD PWA',
     },
     subtitle: {
       pt: 'API em produção com sincronização idempotente, segurança Anti-IDOR e 15/15 testes',
@@ -389,7 +389,7 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Local-First Progressive Web App for sensory self-regulation and assistive communication (AAC) for autistic individuals, working offline-first with idempotent cloud sync and strict LGPD privacy compliance.',
     },
     stage: 'production',
-    stageLabel: { pt: 'Em Produção · TCC', en: 'In Production · Capstone' },
+    stageLabel: { pt: 'Em Produção · PWA', en: 'In Production · PWA' },
     category: 'fullstack',
     year: '2026',
     stack: [
@@ -775,8 +775,8 @@ export const TRAJECTORY: TrajectoryEntry[] = [
     },
     highlights: [
       {
-        pt: 'TCC (TEApoia): PWA Local-First em produção com sincronização idempotente, LGPD e 15/15 testes automatizados.',
-        en: 'Capstone (TEApoia): Production Local-First PWA with idempotent sync, LGPD compliance, and 15/15 automated tests.',
+        pt: 'TEApoia: PWA Local-First em produção com sincronização idempotente, LGPD e 15/15 testes automatizados.',
+        en: 'TEApoia: Production Local-First PWA with idempotent sync, LGPD compliance, and 15/15 automated tests.',
       },
       {
         pt: 'Projetos práticos de decomposição de monolito para microsserviços (Spring Cloud) e segurança stateless JWT/RBAC.',
